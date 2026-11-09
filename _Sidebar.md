@@ -4,7 +4,10 @@
 * [[¿Qué es una Base de Datos?]]
 * [[Entidad-Relación]]
   * [[Ejercicios]]
+  * [[Solución]]
 * [[Modelo Relacional]]
+  * [[Ejercicios]]
+  * [[Solución]]
 * [[Tipos de Datos en MySQL]]
 
 **Módulo 2: Entorno de Trabajo**
