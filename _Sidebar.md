@@ -1,11 +1,33 @@
-### INDICE
+### 🗄️ Índice del Curso de MySQL
 
-**PARTE 1 · INTRODUCCIÓN**
-* [[Introducción a VS Code]]
-* [[Primeros pasos en VS Code]]
-* [[Preparación del entorno Java Web]]
+**Módulo 1: Introducción a las Bases de Datos**
+* [[¿Qué es una Base de Datos?]]
+* [[Modelo Relacional y Entidad-Relación]]
+* [[Tipos de Datos en MySQL]]
 
-**PARTE 2 · JAVA WEB**
-* [[Introducción a la Web]]
-* [[JSP con Scriptlets]]
-* [[¿Qué es un archivo JSP?]]
+**Módulo 2: Entorno de Trabajo**
+* [[Instalación de MySQL y Workbench]]
+* [[Conexión al servidor y primeros pasos]]
+
+**Módulo 3: Definición de Datos (DDL)**
+* [[CREATE: Crear Bases de Datos y Tablas]]
+* [[Claves Primarias (PK) y Foráneas (FK)]]
+* [[ALTER, DROP y TRUNCATE]]
+
+**Módulo 4: Manipulación de Datos (DML)**
+* [[INSERT: Insertar registros]]
+* [[UPDATE: Actualizar datos]]
+* [[DELETE: Eliminar registros]]
+
+**Módulo 5: Consultas Básicas (DQL)**
+* [[SELECT: Sintaxis básica]]
+* [[WHERE: Filtrado de datos]]
+* [[Operadores Lógicos (AND, OR, NOT)]]
+* [[ORDER BY y LIMIT]]
+
+**Módulo 6: Consultas Avanzadas**
+* [[Funciones de Agrupación (SUM, COUNT, AVG)]]
+* [[GROUP BY y HAVING]]
+* [[INNER JOIN: Uniendo tablas]]
+* [[LEFT JOIN y RIGHT JOIN]]
+* [[Subconsultas]]
