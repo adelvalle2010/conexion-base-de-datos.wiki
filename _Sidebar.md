@@ -2,7 +2,8 @@
 
 **Módulo 1: Introducción a las Bases de Datos**
 * [[¿Qué es una Base de Datos?]]
-* [[Modelo Relacional y Entidad-Relación]]
+* [[Entidad-Relación]]
+* [[Modelo Relacional]]
 * [[Tipos de Datos en MySQL]]
 
 **Módulo 2: Entorno de Trabajo**
