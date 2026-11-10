@@ -77,4 +77,7 @@ Cada vez que iniciás sesión, buscás algo o comprás por internet, hay una bas
 
 [🏠 Inicio](Home) · [Entidad-Relación →](Entidad-Relacion)
 
-@@LIC@@
+---
+
+###### **Creado por Prof. Andrés del Valle, con Claude y Gemini**
+*Derechos de Autor: CC BY-SA*
