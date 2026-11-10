@@ -1,158 +1,176 @@
-El **modelo relacional** organiza los datos en **tablas** (formadas por filas y columnas) que se conectan entre sí mediante **claves**. Es el segundo paso del diseño: toma el diagrama de [Entidad-Relación](Entidad-Relacion) y lo convierte en las tablas que MySQL va a poder crear.
+## ¿Qué es el modelo Entidad-Relación?
+
+El **modelo Entidad-Relación (E-R)** es una forma de representar, con un diagrama, qué cosas maneja un sistema, qué datos interesan de cada una y cómo se vinculan entre sí. Es el primer paso del diseño de una base de datos: el plano que se dibuja antes de crear una sola tabla, igual que se hace el plano de una casa antes de construirla.
 
 **Características principales:**
 
-- Todo se guarda en tablas; no existe otra estructura.
-- Cada fila se identifica con una **clave primaria**.
-- Las tablas se vinculan con **claves foráneas**, en lugar de repetir datos.
-- El orden de las filas no importa: lo que identifica a una fila es su clave, no su posición.
-- Es el modelo que usan MySQL, PostgreSQL, Oracle y SQL Server, entre otros SGBD relacionales.
+- Es un dibujo: se entiende sin saber programar.
+- No depende del SGBD: el mismo diagrama sirve para MySQL, PostgreSQL u otro.
+- Se puede revisar con quien va a usar el sistema ("¿falta algo?") antes de invertir tiempo en programar.
+- Más adelante se traduce a tablas en el [Modelo Relacional](Modelo-Relacional).
 
-El nombre "relacional" viene de que, en la teoría, a cada tabla se la llama *relación*. No hay que confundirla con las relaciones del diagrama E-R, que son los vínculos entre entidades.
+En toda la wiki usaremos como ejemplo guía un **liceo**, con estudiantes, docentes y asignaturas.
 
-## Las piezas del modelo
+## Las tres piezas del diagrama
 
-### 1. Tabla, fila y columna
+### 1. Entidades
 
-Esta es la tabla `estudiante` del liceo:
+Una **entidad** es un tipo de cosa del mundo real sobre la que queremos guardar datos: una persona, un objeto, un lugar o un hecho. En el liceo, las entidades son:
 
-| id_estudiante | nombre    | apellido  | fecha_nacimiento | grupo |
-| ------------- | --------- | --------- | ---------------- | ----- |
-| 1             | Lucía     | Fernández | 2008-03-15       | 3ºA   |
-| 2             | Mateo     | Silva     | 2008-07-02       | 3ºB   |
-| 3             | Valentina | Rodríguez | 2007-11-20       | 3ºA   |
+- ESTUDIANTE
+- DOCENTE
+- ASIGNATURA
 
 **Elementos clave:**
 
-- **Tabla**: representa una entidad del diagrama E-R (`estudiante`).
-- **Columna**: representa un atributo (`nombre`, `grupo`...).
-- **Fila**: representa un ejemplar concreto de la entidad (Lucía Fernández).
+- Se nombran en singular y en mayúsculas: ESTUDIANTE, no "estudiantes".
+- Representan un *tipo* de cosa, no una en particular: ESTUDIANTE es la idea general; "Lucía Fernández" será una fila de la tabla más adelante.
 
-### 2. Clave primaria (PK)
+### 2. Atributos
 
-La **clave primaria** (PK, por *primary key*) es la columna, o el conjunto de columnas, que identifica de forma única a cada fila. En `estudiante` es `id_estudiante`.
+Un **atributo** es una característica de una entidad: un dato que queremos guardar de ella.
 
-**Elementos clave:**
-
-- **Única**: no puede haber dos filas con la misma clave.
-- **Nunca vacía**: toda fila tiene que tener su clave (no admite valores `NULL`, que significa "sin valor").
-- **Estable**: no debería cambiar con el tiempo.
-- No sirve el nombre ni el apellido: puede haber dos Mateo Silva.
-
-**¿Qué hace exactamente?**
-
-- Garantiza que "el estudiante 2" sea siempre la misma persona, aunque cambie de grupo o de apellido.
-- Permite que otras tablas apunten a esa fila sin ambigüedad.
-- Cómo se declara en MySQL se ve en [Claves Primarias (PK) y Foráneas (FK)](Claves-primarias-y-foraneas).
-
-### 3. Clave foránea (FK)
-
-La **clave foránea** (FK, por *foreign key*) es una columna que guarda la clave primaria de otra tabla. Así se vinculan las tablas. Mirá cómo `asignatura` apunta a `docente`:
-
-**Tabla `docente`**
-
-| id_docente | nombre | apellido |
-| ---------- | ------ | -------- |
-| 1          | Marta  | Pereira  |
-| 2          | Julio  | Acosta   |
-
-**Tabla `asignatura`**
-
-| id_asignatura | nombre     | id_docente |
-| ------------- | ---------- | ---------- |
-| 10            | Matemática | 1          |
-| 11            | Física     | 1          |
-| 12            | Historia   | 2          |
-
-**¿Qué hace exactamente?**
-
-- La columna `id_docente` de `asignatura` es una FK: Matemática y Física apuntan al docente 1, es decir, a Marta Pereira.
-- Los datos de Marta se guardan **una sola vez**. Si cambia su apellido, se corrige en un único lugar.
-- La FK obliga a que el docente exista: no se podría crear una asignatura con `id_docente = 99` si no hay un docente 99. Esa garantía se llama **integridad referencial**.
-
-## Del diagrama E-R a las tablas
-
-Pasar del diagrama a las tablas es una traducción con reglas fijas:
-
-| Elemento del diagrama E-R       | Se convierte en…                                           | Ejemplo en el liceo                                  |
-| ------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------- |
-| Entidad                         | Una tabla                                                  | ESTUDIANTE → `estudiante`                            |
-| Atributo                        | Una columna                                                | `nombre` → columna `nombre`                          |
-| Identificador                   | La clave primaria (PK)                                     | `id_estudiante`                                      |
-| Relación 1:N                    | Una FK en la tabla del lado "muchos"                       | `id_docente` dentro de `asignatura`                  |
-| Relación N:M                    | Una tabla intermedia con una FK hacia cada tabla           | `inscripcion`                                        |
-| Atributo de una relación N:M    | Una columna de la tabla intermedia                         | `nota` dentro de `inscripcion`                       |
-| Relación 1:1                    | Una FK (en una de las dos tablas)                          | carné → columna `id_estudiante` en la tabla del carné |
-
-**Cuándo usar cada regla:**
-
-- **FK en el lado "muchos"**: el que tiene "muchos" es el que guarda la clave del "uno". Una asignatura guarda a su docente; el docente no guarda una lista de asignaturas.
-- **Tabla intermedia**: siempre que haya una relación N:M.
-
-### Resolver la relación N:M
-
-¿Cómo se guarda que un estudiante cursa varias asignaturas y que cada asignatura tiene varios estudiantes? La tentación es agregar columnas `asignatura1`, `asignatura2`, `asignatura3` en la tabla `estudiante`. Es una mala idea:
-
-- ¿Y si un estudiante cursa cuatro asignaturas?
-- ¿Dónde se guarda la nota de cada una?
-- Muchas columnas quedarían vacías para los estudiantes que cursan menos.
-
-La solución es una **tabla intermedia** que guarda una fila por cada pareja (estudiante, asignatura):
-
-**Tabla `inscripcion`**
-
-| id_estudiante | id_asignatura | nota |
-| ------------- | ------------- | ---- |
-| 1             | 10            | 9.5  |
-| 1             | 11            | 7.0  |
-| 2             | 10            | 8.0  |
-
-**¿Qué hace exactamente?**
-
-- Lucía (estudiante 1) cursa Matemática y Física; Matemática (asignatura 10) tiene a Lucía y a Mateo.
-- `id_estudiante` e `id_asignatura` son dos FK, cada una hacia su tabla.
-- Juntas forman una **clave primaria compuesta**: la pareja (estudiante, asignatura) no se puede repetir, así que nadie se inscribe dos veces en la misma asignatura.
-- La `nota` vive acá, porque pertenece a la pareja y no a cada una por separado.
-
-## El esquema completo del liceo
-
-Esta es la forma habitual de escribir un esquema relacional. Las FK indican a qué tabla apuntan con una flecha:
-
-```text
-docente(id_docente PK, nombre, apellido)
-estudiante(id_estudiante PK, nombre, apellido, fecha_nacimiento, grupo)
-asignatura(id_asignatura PK, nombre, id_docente FK → docente)
-inscripcion(id_estudiante PK/FK → estudiante, id_asignatura PK/FK → asignatura, nota)
+```mermaid
+erDiagram
+    ESTUDIANTE {
+        int id_estudiante PK
+        string nombre
+        string apellido
+        date fecha_nacimiento
+        string grupo
+    }
+    DOCENTE {
+        int id_docente PK
+        string nombre
+        string apellido
+    }
+    ASIGNATURA {
+        int id_asignatura PK
+        string nombre
+    }
 ```
 
+*Diagrama: tres entidades del liceo, cada una con sus atributos; la marca PK señala el identificador.*
+
 **Elementos clave:**
 
-- Cuatro tablas: tres vienen de las entidades y una de la relación N:M.
-- La FK `id_docente` en `asignatura` resuelve la relación 1:N.
-- `inscripcion` tiene una clave primaria compuesta formada por dos FK.
+- `PK` marca el **identificador**: el atributo (o conjunto de atributos) que distingue a cada ejemplar de la entidad.
+- Dos estudiantes pueden llamarse igual, pero no pueden tener el mismo `id_estudiante`. Por eso el nombre no sirve como identificador.
+- Los tipos que muestra el dibujo (`int`, `string`, `date`) son solo una pista. Los tipos reales de MySQL se ven en [Tipos de Datos en MySQL](Tipos-de-datos-en-MySQL).
 
-## Diferencia clave: Modelo E-R vs Modelo relacional
+### 3. Relaciones
 
-| Aspecto               | Modelo E-R                                  | Modelo relacional                              |
-| --------------------- | ------------------------------------------- | ---------------------------------------------- |
-| Qué es                | Un diagrama de la realidad                  | Un conjunto de tablas                          |
-| Para qué sirve        | Pensar y conversar el diseño                | Preparar lo que se va a crear en el SGBD       |
-| Elementos             | Entidades, atributos, relaciones            | Tablas, columnas, claves                       |
-| Relaciones N:M        | Se dibujan directamente                     | Se resuelven con una tabla intermedia          |
-| Cuándo se hace        | Primero                                     | Después del diagrama E-R                       |
-| Depende del SGBD      | No                                          | Sí, es la base para crear las tablas en SQL    |
+Una **relación** une dos entidades y suele expresarse con un verbo: el docente *dicta* asignaturas, el estudiante *se inscribe en* asignaturas.
+
+```mermaid
+erDiagram
+    DOCENTE ||--o{ ASIGNATURA : dicta
+    ESTUDIANTE }o--o{ ASIGNATURA : "se inscribe en"
+```
+
+*Diagrama: un docente dicta varias asignaturas; los estudiantes se inscriben en varias asignaturas y cada asignatura tiene varios estudiantes.*
+
+**¿Qué hace exactamente?**
+
+- Este dibujo usa la notación de **patas de gallo**, una de las más usadas.
+- `||` significa "exactamente uno"; `o{` significa "cero o muchos".
+- `DOCENTE ||--o{ ASIGNATURA`: cada asignatura tiene exactamente un docente, y un docente puede dictar muchas asignaturas.
+- `ESTUDIANTE }o--o{ ASIGNATURA`: un estudiante puede cursar muchas asignaturas y una asignatura puede tener muchos estudiantes.
+
+## Cardinalidad
+
+La **cardinalidad** indica cuántos ejemplares de una entidad se pueden relacionar con cuántos de la otra. Hay tres casos:
+
+| Tipo | Se lee                 | Ejemplo en el liceo                                                                 | En el dibujo |
+| ---- | ---------------------- | ----------------------------------------------------------------------------------- | ------------ |
+| 1:1  | uno a uno              | Un estudiante tiene un único carné, y cada carné pertenece a un solo estudiante     | `\|\|--\|\|` |
+| 1:N  | uno a muchos           | Un docente dicta muchas asignaturas; cada asignatura la dicta un solo docente       | `\|\|--o{`   |
+| N:M  | muchos a muchos        | Un estudiante cursa muchas asignaturas; una asignatura tiene muchos estudiantes     | `}o--o{`     |
+
+**¿Cuándo usar cada uno?**
+
+- **1:1**: es poco frecuente. Cuando aparece, conviene preguntarse si en realidad no se trata de una sola entidad.
+- **1:N**: es la más común. Aparece cuando "uno" tiene "muchos", pero cada "muchos" pertenece a un solo "uno".
+- **N:M**: aparece cuando "muchos" se relacionan con "muchos". Pide atención especial al pasar a tablas, como verás en el [Modelo Relacional](Modelo-Relacional).
+
+Una forma segura de decidir la cardinalidad es preguntar en **las dos direcciones**: "¿un docente puede dictar muchas asignaturas?" (sí) y "¿una asignatura puede ser dictada por muchos docentes?" (en nuestro liceo, no). Resultado: 1:N.
+
+## ¿Dónde va la nota?
+
+Los estudiantes obtienen una nota en cada asignatura. ¿A qué pertenece ese dato?
+
+- No es un atributo de ESTUDIANTE: cada estudiante tiene una nota distinta en cada asignatura.
+- No es un atributo de ASIGNATURA: cada asignatura tiene una nota distinta para cada estudiante.
+- Pertenece a la **relación** "se inscribe en": es un dato del *par* (estudiante, asignatura).
+
+**¿Qué hace exactamente?**
+
+- La nota es un **atributo de relación**.
+- Es habitual en las relaciones N:M (la cantidad en un pedido, la fecha de un préstamo...).
+- El dibujo con patas de gallo no puede mostrarlo, así que se anota aparte: `nota` pertenece a "se inscribe en".
+
+## Paso a paso: cómo armar un diagrama E-R
+
+1. Leé el enunciado y subrayá los **sustantivos** importantes: son candidatos a entidades.
+2. Subrayá los **verbos** que unen dos entidades: son las relaciones.
+3. Para cada entidad, listá los datos que interesan: son los atributos.
+4. Elegí el **identificador** de cada entidad.
+5. Definí la **cardinalidad** de cada relación, preguntando en ambas direcciones.
+6. Revisá si alguna relación necesita sus propios atributos (como `nota`).
+
+El resultado para el liceo es este:
+
+```mermaid
+erDiagram
+    DOCENTE ||--o{ ASIGNATURA : dicta
+    ESTUDIANTE }o--o{ ASIGNATURA : "se inscribe en"
+    ESTUDIANTE {
+        int id_estudiante PK
+        string nombre
+        string apellido
+        date fecha_nacimiento
+        string grupo
+    }
+    DOCENTE {
+        int id_docente PK
+        string nombre
+        string apellido
+    }
+    ASIGNATURA {
+        int id_asignatura PK
+        string nombre
+    }
+```
+
+*Diagrama completo del liceo: tres entidades con sus atributos y dos relaciones. La relación "se inscribe en" lleva además el atributo `nota`.*
+
+## Diferencia clave: Entidad vs Atributo
+
+Una confusión muy común es no saber si algo debe ser una entidad o un atributo.
+
+| Aspecto                       | Entidad                                      | Atributo                                      |
+| ----------------------------- | -------------------------------------------- | --------------------------------------------- |
+| Qué es                        | Un tipo de cosa sobre la que se guardan datos | Una característica de esa cosa                |
+| Ejemplo                       | ESTUDIANTE                                   | `nombre`, `grupo`                             |
+| Tiene sus propios datos       | Sí                                           | No: es un dato                                |
+| Puede relacionarse con otras  | Sí                                           | No: solo pertenece a su entidad               |
+| Cómo decidir                  | Si interesan varios datos sobre ella         | Si es un dato simple y suelto                 |
+| En el modelo relacional será  | Una tabla                                    | Una columna                                   |
+
+**Regla práctica:** si de "eso" necesitás guardar más de un dato, probablemente sea una entidad (del docente guardamos nombre y apellido). Si es un único dato suelto, es un atributo (la fecha de nacimiento del estudiante).
 
 ---
 
 ## 📋 Palabras clave
 
-`modelo relacional` · `tabla` · `fila` · `columna` · `clave primaria (PK)` · `clave foránea (FK)` · `clave compuesta` · `tabla intermedia` · `integridad referencial` · `NULL` · `esquema relacional` · `N:M`
+`modelo E-R` · `diagrama` · `entidad` · `atributo` · `identificador` · `relación` · `cardinalidad` · `1:1` · `1:N` · `N:M` · `atributo de relación` · `patas de gallo`
 
 ---
 
-← [Solución: Entidad-Relación](Solucion-Entidad-Relacion) · [🏠 Inicio](Home) · [Ejercicios: Modelo Relacional →](Ejercicios-Modelo-Relacional)
+← [¿Qué es una Base de Datos?](Que-es-una-base-de-datos) · [🏠 Inicio](Home) · [Ejercicios: Entidad-Relación →](Ejercicios-Entidad-Relacion)
 
----
+@@LIC@@
+
 
 ###### **Creado por Prof. Andrés del Valle, con Claude y Gemini**
 *Derechos de Autor: CC BY-SA*
