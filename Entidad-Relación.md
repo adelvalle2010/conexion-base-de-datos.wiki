@@ -1,5 +1,3 @@
-## ¿Qué es el modelo relacional?
-
 El **modelo relacional** organiza los datos en **tablas** (formadas por filas y columnas) que se conectan entre sí mediante **claves**. Es el segundo paso del diseño: toma el diagrama de [Entidad-Relación](Entidad-Relacion) y lo convierte en las tablas que MySQL va a poder crear.
 
 **Características principales:**
