@@ -9,8 +9,6 @@ El **modelo Entidad-Relación (E-R)** es una forma de representar, con un diagra
 - Se puede revisar con quien va a usar el sistema ("¿falta algo?") antes de invertir tiempo en programar.
 - Más adelante se traduce a tablas en el [Modelo Relacional](Modelo-Relacional).
 
-En toda la wiki usaremos como ejemplo guía un **liceo**, con estudiantes, docentes y asignaturas.
-
 ## Las tres piezas del diagrama
 
 ### 1. Entidades
