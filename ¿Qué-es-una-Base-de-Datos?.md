@@ -1,5 +1,3 @@
-## ¿Qué es una base de datos?
-
 Imaginá que tenés que organizar la información de un liceo: quién es cada estudiante, en qué grupo está, qué asignaturas cursa y qué nota sacó en cada una. Podrías anotarlo en un cuaderno o armar una planilla de cálculo, y con 30 estudiantes funcionaría bastante bien. Pero ¿qué pasa cuando son 1.000 estudiantes, varios docentes cargando notas al mismo tiempo y alguien pregunta "¿quiénes tienen promedio mayor a 8 en Matemática?". Ahí el cuaderno y la planilla empiezan a quedarse cortos.
 
 Una forma de pensarlo es una biblioteca. Si los libros están tirados en pilas, encontrar uno es una pesadilla; si cada libro tiene su ficha, su estante y alguien que lleva el registro de los préstamos, encontrarlo lleva segundos. Un conjunto de datos guardado y organizado de esa manera se conoce como **base de datos**: datos relacionados entre sí, almacenados de forma que se puedan consultar, modificar y mantener ordenados.
