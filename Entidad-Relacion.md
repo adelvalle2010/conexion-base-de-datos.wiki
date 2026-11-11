@@ -166,9 +166,3 @@ Una confusión muy común es no saber si algo debe ser una entidad o un atributo
 ---
 
 ← [¿Qué es una Base de Datos?](Que-es-una-base-de-datos) · [🏠 Inicio](Home) · [Ejercicios: Entidad-Relación →](Ejercicios-Entidad-Relacion)
-
-@@LIC@@
-
-
-###### **Creado por Prof. Andrés del Valle, con Claude y Gemini**
-*Derechos de Autor: CC BY-SA*
