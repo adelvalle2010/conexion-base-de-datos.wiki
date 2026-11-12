@@ -13,15 +13,9 @@ Hasta ahora todas las relaciones unían dos entidades distintas: DOCENTE con ASI
 
 Un docente coordina a varios docentes; cada docente tiene, como máximo, un coordinador.
 
-```mermaid
-erDiagram
-    DOCENTE {
-        int id_docente PK
-        string nombre
-        string apellido
-    }
-    DOCENTE |o--o{ DOCENTE : "coordina a"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/relaciones-reflexivas/reflexiva-coordina.svg" alt="Diagrama E-R: relación reflexiva 1:N de DOCENTE (coordina a)" width="560">
+</p>
 
 *Diagrama: la entidad DOCENTE se relaciona consigo misma; un docente coordina a muchos y cada uno tiene a lo sumo un coordinador.*
 
@@ -42,14 +36,9 @@ erDiagram
 
 Para cursar Matemática II hay que haber aprobado Matemática I. Una asignatura puede tener varias **previas**, y una asignatura puede ser previa de varias.
 
-```mermaid
-erDiagram
-    ASIGNATURA {
-        int id_asignatura PK
-        string nombre
-    }
-    ASIGNATURA }o--o{ ASIGNATURA : "es previa de"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/relaciones-reflexivas/reflexiva-previas.svg" alt="Diagrama E-R: relación reflexiva N:M de ASIGNATURA (es previa de)" width="560">
+</p>
 
 *Diagrama: la entidad ASIGNATURA se relaciona consigo misma con cardinalidad muchos a muchos.*
 
