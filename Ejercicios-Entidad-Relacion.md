@@ -60,19 +60,9 @@ Para la parte b), cambiá la pregunta en las dos direcciones: ¿cuántos pedidos
 
 Un compañero diseñó este diagrama para un cine y te pide que lo revises. Tiene **al menos tres errores**.
 
-```mermaid
-erDiagram
-    PELICULA {
-        string titulo
-        string duracion
-        string sala
-    }
-    SALA {
-        int id_sala PK
-        int capacidad
-    }
-    PELICULA ||--|| SALA : "se proyecta en"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/entidad-relacion/er-ej-cine-erroneo.svg" alt="Diagrama E-R del cine con errores para corregir" width="620">
+</p>
 
 Encontrá los errores, explicá por qué lo son y dibujá la versión corregida. Tené en cuenta que una película se proyecta en varias salas y que una sala proyecta varias películas a lo largo del día.
 
