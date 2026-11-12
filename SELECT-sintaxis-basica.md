@@ -17,40 +17,9 @@ Guardar datos es la mitad del trabajo. La otra mitad es recuperarlos, y de eso s
 
 ## La Base de Datos del módulo
 
-```mermaid
-erDiagram
-    GRUPO ||--o{ ESTUDIANTE : "tiene"
-    DOCENTE ||--o{ ASIGNATURA : "dicta"
-    ESTUDIANTE ||--o{ INSCRIPCION : "se inscribe"
-    ASIGNATURA ||--o{ INSCRIPCION : "recibe"
-    GRUPO {
-        int id_grupo PK
-        varchar nombre
-        varchar turno
-    }
-    DOCENTE {
-        int id_docente PK
-        varchar nombre
-        varchar apellido
-    }
-    ESTUDIANTE {
-        int id_estudiante PK
-        varchar nombre
-        varchar apellido
-        date fecha_nacimiento
-        int id_grupo FK
-    }
-    ASIGNATURA {
-        int id_asignatura PK
-        varchar nombre
-        int id_docente FK
-    }
-    INSCRIPCION {
-        int id_estudiante PK, FK
-        int id_asignatura PK, FK
-        decimal nota
-    }
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/esquema/liceo-tablas.svg" alt="Diagrama relacional: las cinco tablas de la base liceo y sus relaciones" width="680">
+</p>
 
 *Diagrama: las cinco tablas de la base `liceo` y sus relaciones.*
 
