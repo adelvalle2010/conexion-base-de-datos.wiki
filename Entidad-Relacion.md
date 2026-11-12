@@ -28,25 +28,9 @@ Una **entidad** es un tipo de cosa del mundo real sobre la que queremos guardar 
 
 Un **atributo** es una característica de una entidad: un dato que queremos guardar de ella.
 
-```mermaid
-erDiagram
-    ESTUDIANTE {
-        int id_estudiante PK
-        string nombre
-        string apellido
-        date fecha_nacimiento
-        string grupo
-    }
-    DOCENTE {
-        int id_docente PK
-        string nombre
-        string apellido
-    }
-    ASIGNATURA {
-        int id_asignatura PK
-        string nombre
-    }
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/entidad-relacion/er-entidades-atributos.svg" alt="Diagrama E-R: tres entidades del liceo con sus atributos" width="720">
+</p>
 
 *Diagrama: tres entidades del liceo, cada una con sus atributos; la marca PK señala el identificador.*
 
@@ -60,11 +44,9 @@ erDiagram
 
 Una **relación** une dos entidades y suele expresarse con un verbo: el docente *dicta* asignaturas, el estudiante *se inscribe en* asignaturas.
 
-```mermaid
-erDiagram
-    DOCENTE ||--o{ ASIGNATURA : dicta
-    ESTUDIANTE }o--o{ ASIGNATURA : "se inscribe en"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/entidad-relacion/er-relaciones.svg" alt="Diagrama E-R: DOCENTE dicta ASIGNATURA (1:N) y ESTUDIANTE se inscribe en ASIGNATURA (N:M)" width="720">
+</p>
 
 *Diagrama: un docente dicta varias asignaturas; los estudiantes se inscriben en varias asignaturas y cada asignatura tiene varios estudiantes.*
 
@@ -118,27 +100,9 @@ Los estudiantes obtienen una nota en cada asignatura. ¿A qué pertenece ese dat
 
 El resultado para el liceo es este:
 
-```mermaid
-erDiagram
-    DOCENTE ||--o{ ASIGNATURA : dicta
-    ESTUDIANTE }o--o{ ASIGNATURA : "se inscribe en"
-    ESTUDIANTE {
-        int id_estudiante PK
-        string nombre
-        string apellido
-        date fecha_nacimiento
-        string grupo
-    }
-    DOCENTE {
-        int id_docente PK
-        string nombre
-        string apellido
-    }
-    ASIGNATURA {
-        int id_asignatura PK
-        string nombre
-    }
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/entidad-relacion/er-liceo-completo.svg" alt="Diagrama E-R completo del liceo: entidades, atributos, relaciones y el atributo nota" width="820">
+</p>
 
 *Diagrama completo del liceo: tres entidades con sus atributos y dos relaciones. La relación "se inscribe en" lleva además el atributo `nota`.*
 
