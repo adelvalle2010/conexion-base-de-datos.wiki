@@ -84,6 +84,8 @@ En 1990 Codd se preocupó porque los sistemas de gestión de bases de datos (**S
 
 - La base de datos no permitirá que exista un lenguaje o forma de acceso que permita saltarse las reglas anteriores.
 
+![Fotos](https://user-images.githubusercontent.com/114417877/196577914-49c6a91d-2f7f-4d34-8aca-15ce078e458f.png)
+
 
 Imaginá que tenés que organizar la información de un liceo: quién es cada estudiante, en qué grupo está, qué asignaturas cursa y qué nota sacó en cada una. Podrías anotarlo en un cuaderno o armar una planilla de cálculo, y con 30 estudiantes funcionaría bastante bien. Pero ¿qué pasa cuando son 1.000 estudiantes, varios docentes cargando notas al mismo tiempo y alguien pregunta "¿quiénes tienen promedio mayor a 8 en Matemática?". Ahí el cuaderno y la planilla empiezan a quedarse cortos.
 
