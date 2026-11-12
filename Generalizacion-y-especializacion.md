@@ -9,13 +9,9 @@ Mirá las entidades ESTUDIANTE y DOCENTE del liceo: las dos tienen `nombre` y `a
 - Se lee con la frase "**es un**": un estudiante *es una* persona.
 - Forma parte del modelo Entidad-Relación **extendido** (EER).
 
-```mermaid
-flowchart TD
-    P["PERSONA<br/>id_persona, nombre, apellido, fecha_nacimiento"]
-    P --> T{{"es un"}}
-    T --> E["ESTUDIANTE<br/>grupo"]
-    T --> D["DOCENTE<br/>fecha_ingreso"]
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/generalizacion/isa-persona.svg" alt="Diagrama E-R extendido: jerarquía ES UN de PERSONA en ESTUDIANTE y DOCENTE" width="620">
+</p>
 
 *Diagrama: PERSONA es el supertipo con los atributos comunes; ESTUDIANTE y DOCENTE son subtipos con sus atributos propios.*
 
