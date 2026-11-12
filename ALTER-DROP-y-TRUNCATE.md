@@ -216,40 +216,9 @@ Para eliminar tablas relacionadas hay que seguir el orden inverso al de creació
 
 ## El diseño final del liceo
 
-```mermaid
-erDiagram
-    DOCENTE {
-        int id_docente PK
-        varchar nombre
-        varchar apellido
-    }
-    GRUPO {
-        int id_grupo PK
-        varchar nombre UK
-        varchar turno
-    }
-    ESTUDIANTE {
-        int id_estudiante PK
-        varchar nombre
-        varchar apellido
-        date fecha_nacimiento
-        int id_grupo FK
-    }
-    ASIGNATURA {
-        int id_asignatura PK
-        varchar nombre UK
-        int id_docente FK
-    }
-    INSCRIPCION {
-        int id_estudiante PK, FK
-        int id_asignatura PK, FK
-        decimal nota
-    }
-    GRUPO ||--o{ ESTUDIANTE : "tiene"
-    DOCENTE ||--o{ ASIGNATURA : "dicta"
-    ESTUDIANTE ||--o{ INSCRIPCION : "se inscribe"
-    ASIGNATURA ||--o{ INSCRIPCION : "recibe"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/esquema/liceo-tablas.svg" alt="Diagrama relacional: las cinco tablas de la base liceo con sus PK, FK y UK" width="680">
+</p>
 
 *Diagrama: las cinco tablas de la base `liceo` con sus claves primarias (PK), foráneas (FK) y columnas únicas (UK).*
 
