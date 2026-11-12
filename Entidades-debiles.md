@@ -15,19 +15,9 @@ En el liceo, cada asignatura tiene varias evaluaciones a lo largo del año: la 1
 
 La entidad débil tiene identificador propio, pero no puede existir sin la fuerte. El **carné** de estudiante tiene su número único, pero un carné sin estudiante no significa nada.
 
-```mermaid
-erDiagram
-    ESTUDIANTE {
-        int id_estudiante PK
-        string nombre
-        string apellido
-    }
-    CARNE {
-        int nro_carne PK
-        date fecha_emision
-    }
-    ESTUDIANTE ||--o| CARNE : "tiene"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/entidades-debiles/debil-carne.svg" alt="Diagrama E-R: ESTUDIANTE (1) tiene (0,1) CARNE" width="560">
+</p>
 
 *Diagrama: un estudiante tiene como máximo un carné; cada carné pertenece obligatoriamente a un estudiante.*
 
@@ -40,19 +30,9 @@ erDiagram
 
 La entidad débil **no** tiene un identificador que alcance por sí solo. Necesita "pedirle prestado" el identificador a la fuerte.
 
-```mermaid
-erDiagram
-    ASIGNATURA {
-        int id_asignatura PK
-        string nombre
-    }
-    EVALUACION {
-        int nro_evaluacion "clave parcial"
-        date fecha
-        string tema
-    }
-    ASIGNATURA ||--o{ EVALUACION : "tiene"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/entidades-debiles/debil-evaluacion.svg" alt="Diagrama E-R: EVALUACION es entidad débil identificada por ASIGNATURA" width="600">
+</p>
 
 *Diagrama: una asignatura tiene muchas evaluaciones; el número de evaluación solo distingue a las evaluaciones dentro de una misma asignatura.*
 
