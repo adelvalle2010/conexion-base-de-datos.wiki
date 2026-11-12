@@ -8,19 +8,9 @@ Los diagramas se muestran con sintaxis `mermaid`. Las piezas que ese dibujo no p
 
 ### Ejercicio 1
 
-```mermaid
-erDiagram
-    SOCIO {
-        int nro_socio PK
-        string nombre
-        date fecha_nacimiento
-    }
-    DEPORTE {
-        int id_deporte PK
-        string nombre
-    }
-    SOCIO }o--o{ DEPORTE : "practica"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/solucion-diseno-avanzado/ej1-socio-deporte.svg" alt="Diagrama E-R: SOCIO practica DEPORTE (N:M), con atributo derivado edad" width="640">
+</p>
 
 Atributo derivado de SOCIO: `edad` (óvalo punteado en Chen).
 
@@ -38,15 +28,9 @@ practica(nro_socio PK/FK → socio, id_deporte PK/FK → deporte)
 
 ### Ejercicio 2
 
-```mermaid
-erDiagram
-    EMPLEADO {
-        int id_empleado PK
-        string nombre
-        string departamento
-    }
-    EMPLEADO |o--o{ EMPLEADO : "es jefe de"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/solucion-diseno-avanzado/ej2-empleado-jefe.svg" alt="Diagrama E-R: relación reflexiva 1:N de EMPLEADO (es jefe de)" width="560">
+</p>
 
 ```text
 empleado(id_empleado PK, nombre, departamento, id_jefe* FK → empleado)
@@ -60,19 +44,9 @@ empleado(id_empleado PK, nombre, departamento, id_jefe* FK → empleado)
 
 ### Ejercicio 3
 
-```mermaid
-erDiagram
-    CUENTA {
-        int nro_cuenta PK
-        decimal saldo
-    }
-    TRANSACCION {
-        int nro_secuencia "clave parcial"
-        date fecha
-        decimal monto
-    }
-    CUENTA ||--o{ TRANSACCION : "registra"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/solucion-diseno-avanzado/ej3-cuenta-transaccion.svg" alt="Diagrama E-R: TRANSACCION es entidad débil de CUENTA" width="600">
+</p>
 
 TRANSACCION es entidad débil (rectángulo doble en Chen).
 
@@ -89,13 +63,9 @@ transaccion(nro_cuenta PK/FK → cuenta, nro_secuencia PK, fecha, monto)
 
 ### Ejercicio 4
 
-```mermaid
-flowchart TD
-    T["TRABAJADOR<br/>cedula, nombre, fecha_ingreso"]
-    T --> X{{"es un"}}
-    X --> A["ASALARIADO<br/>cargo, sueldo"]
-    X --> V["VOLUNTARIO<br/>profesion, horas_semanales"]
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/solucion-diseno-avanzado/isa-trabajador.svg" alt="Diagrama E-R extendido: jerarquía ES UN de TRABAJADOR, con atributo multivaluado telefono" width="640">
+</p>
 
 Atributo multivaluado de TRABAJADOR: `telefono`.
 
@@ -116,37 +86,9 @@ telefono_trabajador(cedula PK/FK → trabajador, telefono PK)
 
 ### Ejercicio 5
 
-```mermaid
-erDiagram
-    CLIENTE {
-        int cod_cliente PK
-        string cedula
-        string nombre
-        string telefono
-    }
-    AGENCIA {
-        int id_agencia PK
-    }
-    RESERVA {
-        int id_reserva PK
-        date fecha_inicio
-        date fecha_fin
-    }
-    COCHE {
-        string matricula PK
-        string marca
-        string modelo
-        string color
-    }
-    GARAJE {
-        int id_garaje PK
-    }
-    CLIENTE |o--o{ CLIENTE : "avala a"
-    CLIENTE ||--o{ RESERVA : "realiza"
-    AGENCIA ||--o{ RESERVA : "recibe"
-    RESERVA }o--|{ COCHE : "incluye"
-    GARAJE ||--o{ COCHE : "guarda"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/solucion-diseno-avanzado/ej5-agencia.svg" alt="Diagrama E-R: agencia de autos con relación reflexiva, relaciones 1:N y N:M" width="840">
+</p>
 
 Piezas especiales:
 
