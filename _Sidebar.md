@@ -122,4 +122,4 @@
 - [Notaciones de diagramas (Chen y pata de gallo)](Anexo-Notaciones-de-diagramas)
 - [Buenas prácticas de nombres y estilo](Anexo-Buenas-practicas)
 - [Glosario](Anexo-Glosario)
-- [[Video Tutorial Fundamentos de Base de Datos. ](https://www.youtube.com/watch?v=zRTggJo6Wig&list=PLoqud2jEPQvN7bQ7Ikg082eQAE-UB9IFT))
+- [Video Tutorial Fundamentos de Base de Datos. ](https://www.youtube.com/watch?v=zRTggJo6Wig&list=PLoqud2jEPQvN7bQ7Ikg082eQAE-UB9IFT))
