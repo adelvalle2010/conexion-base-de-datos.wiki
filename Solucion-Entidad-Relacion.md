@@ -8,20 +8,9 @@ Los diagramas se muestran con sintaxis `mermaid`. Los atributos de las relacione
 
 ### Ejercicio 1
 
-```mermaid
-erDiagram
-    LIBRO {
-        int id_libro PK
-        string titulo
-        string autor
-    }
-    SOCIO {
-        int id_socio PK
-        string nombre
-        string apellido
-    }
-    LIBRO }o--o{ SOCIO : "es prestado a"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/solucion-entidad-relacion/sol-er-ej1.svg" alt="Diagrama E-R: LIBRO es prestado a SOCIO (N:M)" width="640">
+</p>
 
 Atributos de la relación (préstamo): `fecha_prestamo` y `fecha_devolucion`.
 
@@ -33,20 +22,9 @@ Atributos de la relación (préstamo): `fecha_prestamo` y `fecha_devolucion`.
 
 ### Ejercicio 2
 
-```mermaid
-erDiagram
-    SOCIO {
-        int id_socio PK
-        string nombre
-        string apellido
-    }
-    ACTIVIDAD {
-        int id_actividad PK
-        string nombre
-        string horario
-    }
-    SOCIO }o--o{ ACTIVIDAD : "se anota en"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/solucion-entidad-relacion/sol-er-ej2.svg" alt="Diagrama E-R: SOCIO se anota en ACTIVIDAD (N:M)" width="640">
+</p>
 
 Atributo de la relación: `fecha_alta`.
 
@@ -58,25 +36,9 @@ Atributo de la relación: `fecha_alta`.
 
 ### Ejercicio 3
 
-```mermaid
-erDiagram
-    ESPECIALIDAD {
-        int id_especialidad PK
-        string nombre
-    }
-    MEDICO {
-        int id_medico PK
-        string nombre
-        string apellido
-    }
-    PACIENTE {
-        int id_paciente PK
-        string nombre
-        string apellido
-    }
-    ESPECIALIDAD ||--o{ MEDICO : "tiene"
-    MEDICO }o--o{ PACIENTE : "atiende en consulta"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/solucion-entidad-relacion/sol-er-ej3.svg" alt="Diagrama E-R: ESPECIALIDAD, MEDICO y PACIENTE" width="760">
+</p>
 
 Atributos de la relación (consulta): `fecha`, `hora` y `diagnostico`.
 
@@ -90,25 +52,9 @@ Atributos de la relación (consulta): `fecha`, `hora` y `diagnostico`.
 
 **a)**
 
-```mermaid
-erDiagram
-    CLIENTE {
-        int id_cliente PK
-        string nombre
-        string apellido
-    }
-    PEDIDO {
-        int id_pedido PK
-        date fecha
-    }
-    PRODUCTO {
-        int id_producto PK
-        string nombre
-        decimal precio
-    }
-    CLIENTE ||--o{ PEDIDO : "realiza"
-    PEDIDO }o--o{ PRODUCTO : "incluye"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/solucion-entidad-relacion/sol-er-ej4.svg" alt="Diagrama E-R: CLIENTE, PEDIDO y PRODUCTO" width="760">
+</p>
 
 Atributo de la relación PEDIDO–PRODUCTO: `cantidad`.
 
@@ -130,19 +76,9 @@ Atributo de la relación PEDIDO–PRODUCTO: `cantidad`.
 
 **Versión corregida:**
 
-```mermaid
-erDiagram
-    PELICULA {
-        int id_pelicula PK
-        string titulo
-        string duracion
-    }
-    SALA {
-        int id_sala PK
-        int capacidad
-    }
-    PELICULA }o--o{ SALA : "se proyecta en"
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adelvalle2010/conexion-base-de-datos/main/imagenes-wiki/parte1-diseno/solucion-entidad-relacion/sol-er-ej5.svg" alt="Diagrama E-R corregido del cine: PELICULA se proyecta en SALA (N:M)" width="640">
+</p>
 
 Atributo de la relación (función): `fecha_hora`.
 
